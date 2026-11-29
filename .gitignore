@@ -1,0 +1,29 @@
+# Ключи api_id / api_hash — никогда не коммитить (шаблон: Secrets.example.swift)
+Oldgram/Core/Secrets.swift
+Secrets.swift
+*.env
+.env*
+
+# Подпись и сертификаты
+*.p12
+*.mobileprovision
+*.cer
+*.pem
+*.key
+ExportOptions.plist
+
+# Проект генерируется xcodegen из project.yml
+Oldgram.xcodeproj/
+*.xcworkspace/
+
+# Xcode / сборка
+xcuserdata/
+DerivedData/
+build/
+*.ipa
+*.dSYM.zip
+*.xcarchive
+
+# Прочее
+.DS_Store
+.claude/

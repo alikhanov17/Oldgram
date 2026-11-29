@@ -1,0 +1,46 @@
+name: Oldgram
+options:
+  bundleIdPrefix: com.alikhanov
+  deploymentTarget:
+    iOS: "17.0"
+packages:
+  TDLibKit:
+    url: https://github.com/Swiftgram/TDLibKit
+    exactVersion: 1.5.2-tdlib-1.8.71-ef2aa9a4
+  Lottie:
+    url: https://github.com/airbnb/lottie-spm
+    exactVersion: 4.6.1
+  Opus:
+    url: https://github.com/alta/swift-opus
+    exactVersion: 0.0.2
+targets:
+  Oldgram:
+    type: application
+    platform: iOS
+    sources: [Oldgram]
+    dependencies:
+      - package: TDLibKit
+      - package: Lottie
+      - package: Opus
+        product: Opus
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.alikhanov.Oldgram
+        DEVELOPMENT_TEAM: 7SG7F9BAFT
+        CODE_SIGN_STYLE: Automatic
+        TARGETED_DEVICE_FAMILY: "1"
+        SWIFT_VERSION: "5.0"
+        SWIFT_OBJC_BRIDGING_HEADER: Oldgram/App/Oldgram-Bridging-Header.h
+        ASSETCATALOG_COMPILER_APPICON_NAME: ""
+        MARKETING_VERSION: "0.1"
+        CURRENT_PROJECT_VERSION: "1"
+    info:
+      path: Oldgram/App/Info.plist
+      properties:
+        CFBundleDisplayName: Oldgram
+        UILaunchScreen: {}
+        UIDesignRequiresCompatibility: true
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        NSPhotoLibraryUsageDescription: Чтобы отправлять фото и видео в чаты.
+        NSCameraUsageDescription: Чтобы снимать фото и видео для отправки.
+        NSMicrophoneUsageDescription: Чтобы записывать голосовые сообщения.

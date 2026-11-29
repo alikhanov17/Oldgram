@@ -1,0 +1,38 @@
+#!/bin/sh
+# Не даёт закоммитить ключи Telegram API. Ставится через scripts/install-hooks.sh.
+fail=0
+
+# 1. Сам файл с ключами.
+if git diff --cached --name-only --diff-filter=ACMR | grep -E '(^|/)Secrets\.swift$' >/dev/null; then
+    echo "✗ В коммите Secrets.swift — там ключи api_id/api_hash. Уберите: git restore --staged <файл>"
+    fail=1
+fi
+
+added=$(git diff --cached -U0 --diff-filter=ACMR | grep '^+' | grep -v '^+++')
+
+# 2. Настоящие значения из локального Secrets.swift, где бы они ни оказались.
+secrets=Oldgram/Core/Secrets.swift
+if [ -f "$secrets" ]; then
+    hash=$(sed -n 's/.*apiHash *= *"\([^"]*\)".*/\1/p' "$secrets")
+    id=$(sed -n 's/.*apiId *= *\([0-9][0-9]*\).*/\1/p' "$secrets")
+    if [ -n "$hash" ] && printf '%s' "$added" | grep -F "$hash" >/dev/null; then
+        echo "✗ В изменениях найден ваш api_hash."
+        fail=1
+    fi
+    if [ -n "$id" ] && [ "$id" != "0" ] && printf '%s' "$added" | grep -w "$id" >/dev/null; then
+        echo "✗ В изменениях найден ваш api_id."
+        fail=1
+    fi
+fi
+
+# 3. Похожее на ключи: apiHash = "<32 hex>", ненулевой apiId.
+if printf '%s' "$added" | grep -Ei 'api_?hash[^=]*=[^"]*"[0-9a-f]{32}"' >/dev/null; then
+    echo "✗ Похоже на api_hash в коде."
+    fail=1
+fi
+if printf '%s' "$added" | grep -Ei 'api_?id *[:=] *[1-9][0-9]{4,}' >/dev/null; then
+    echo "✗ Похоже на api_id в коде."
+    fail=1
+fi
+
+[ $fail -eq 0 ] || { echo "Коммит отменён. Если это ложная тревога: git commit --no-verify"; exit 1; }
